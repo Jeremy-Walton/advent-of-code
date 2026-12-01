@@ -1,0 +1,18 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+
+PLATFORMS
+  arm64-darwin-27
+  ruby
+
+DEPENDENCIES
+
+CHECKSUMS
+  bundler (4.0.23) sha256=407ba8a1d928f412847f819aa5f8b6aef7c59fb51feb517112af8a165487287b
+
+RUBY VERSION
+  ruby 4.0.10
+
+BUNDLED WITH
+  4.0.23

@@ -4,12 +4,8 @@ require_relative './input'
 
 # Manage the Inventory of IDs
 class Inventory
-  def initialize(all_ids = DAY_1_INPUT)
-    @all_ids = all_ids
-  end
-
-  def top_common_ids
-    counts = @all_ids.each_with_object({}) do |id, memo|
+  def most_common_ids(all_ids = DAY_1_INPUT)
+    counts = all_ids.each_with_object({}) do |id, memo|
       memo[id] ||= 0
       memo[id] += 1
     end

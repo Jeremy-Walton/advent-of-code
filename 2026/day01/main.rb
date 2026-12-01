@@ -2,6 +2,6 @@
 
 require_relative 'inventory'
 
-common_ids = Inventory.new.top_common_ids
+inventory = Inventory.new
 
-puts common_ids.reduce(:*)
+puts "Most common multiplied: #{inventory.most_common_ids.reduce(:*)}"

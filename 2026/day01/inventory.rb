@@ -21,3 +21,13 @@ class Inventory
     counts.sort { |a, b| b.last <=> a.last }
   end
 end
+
+# And here is the solution if I had remembered tally and sort_by exists...
+
+# class Inventory
+#   def common_ids(frequency: :most, ids: DAY_1_INPUT)
+#     ids.tally.sort_by { |_num, count| -count }.tap do |arr|
+#       arr.reverse! unless frequency == :most
+#     end.first(3).map(&:first)
+#   end
+# end

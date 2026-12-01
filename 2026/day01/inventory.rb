@@ -4,14 +4,10 @@ require_relative './input'
 
 # Manage the Inventory of IDs
 class Inventory
-  def most_common_ids(ids = DAY_1_INPUT)
-    top_counts = sorted_id_frequency(ids).slice(0, 3)
-    top_counts.flat_map(&:first)
-  end
-
-  def least_common_ids(ids = DAY_1_INPUT)
-    top_counts = sorted_id_frequency(ids).reverse.slice(0, 3)
-    top_counts.flat_map(&:first)
+  def common_ids(frequency: :most, ids: DAY_1_INPUT)
+    sorted_id_frequency(ids).tap do |arr|
+      arr.reverse! unless frequency == :most
+    end.slice(0, 3).flat_map(&:first)
   end
 
   private

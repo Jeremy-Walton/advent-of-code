@@ -14,4 +14,16 @@ RSpec.describe Inventory do
       expect(subject.most_common_ids(seed_input)).to eq [3, 2, 1]
     end
   end
+
+  context '#least_common_ids' do
+    it 'returns the 3 least common numbers' do
+      seed_input = [1, 2, 3, 4, 1, 3, 2, 2, 2, 3, 4, 4, 4, 4]
+      expect(subject.least_common_ids(seed_input)).to eq [1, 3, 2]
+    end
+
+    it 'works for different inputs' do
+      seed_input = [1, 1, 2, 2, 2, 3, 3, 3, 3, 4]
+      expect(subject.least_common_ids(seed_input)).to eq [4, 1, 2]
+    end
+  end
 end

@@ -16,6 +16,15 @@ class Robot
     end
   end
 
+  def optimized_instructions(instructions = DAY_2_INPUT)
+    counts = instructions.each_char.tally
+    sorted_counts = counts.sort_by { |waypoint, _count| -WAYPOINTS.index(waypoint) }.rotate(-1)
+
+    sorted_counts.reduce('') do |memo, (char, count)|
+      memo + char * count
+    end
+  end
+
   private
 
   def distance(current, new)

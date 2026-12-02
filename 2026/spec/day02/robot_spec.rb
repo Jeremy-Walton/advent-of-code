@@ -18,4 +18,22 @@ RSpec.describe Robot do
       expect(subject.distance_traveled('vvvvvv')).to eq 35
     end
   end
+
+  context '#optimized_instructions' do
+    it 'lays out the best distance for a short path' do
+      expect(subject.optimized_instructions('rybryb')).to eq 'rrbbyy' # 32
+    end
+
+    it 'lays out the best distance for another short path' do
+      expect(subject.optimized_instructions('vrvbvg')).to eq 'rvvvbg' # 33
+    end
+
+    it 'lays out the best distance for a medium path' do
+      expect(subject.optimized_instructions('groovyyoyo')).to eq 'rvgyyyoooo' # 55
+    end
+
+    it 'lays out the best distance for a long path' do
+      expect(subject.optimized_instructions('roygbvroygbvroygbv')).to eq 'rrrvvvbbbgggyyyooo' # 103
+    end
+  end
 end
